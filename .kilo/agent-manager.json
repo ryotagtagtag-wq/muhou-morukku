@@ -1,0 +1,25 @@
+{
+  "worktrees": {},
+  "sessions": {
+    "ses_d8e822112ffe4K5NBjwhji2HY4": {
+      "worktreeId": null,
+      "createdAt": "2026-12-13T22:20:04.323Z"
+    },
+    "ses_d8e81918effePhqqdNeEMFwsn8": {
+      "worktreeId": null,
+      "createdAt": "2026-12-13T22:20:40.978Z"
+    }
+  },
+  "tabOrder": {
+    "local": [
+      "ses_d8e81918effePhqqdNeEMFwsn8",
+      "ses_d8e822112ffe4K5NBjwhji2HY4"
+    ]
+  },
+  "sessionsCollapsed": true,
+  "activeTarget": {
+    "projectId": "prj-95e5a4d60942",
+    "kind": "session",
+    "sessionId": "ses_d8e81918effePhqqdNeEMFwsn8"
+  }
+}
