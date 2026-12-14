@@ -85,7 +85,7 @@ export class PhysicsEngine {
       density: 0.002,
       restitution: 0.15,
       friction: 0.9,
-      frictionAir: 0.02,
+      frictionAir: 0.005,
       label: "ball",
     });
 

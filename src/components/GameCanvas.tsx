@@ -106,14 +106,6 @@ export function GameCanvas({
       ctx.lineWidth = 4;
       ctx.strokeStyle = "#5d4037";
       ctx.strokeRect(0, CANVAS_H - 90, CANVAS_W, 90);
-      // レーンの区切り線
-      ctx.strokeStyle = "#8d6e63";
-      ctx.setLineDash([16, 16]);
-      ctx.beginPath();
-      ctx.moveTo(0, CANVAS_H - 45);
-      ctx.lineTo(CANVAS_W, CANVAS_H - 45);
-      ctx.stroke();
-      ctx.setLineDash([]);
 
       // ピン
       engine.getPinBodies().forEach((body, n) => {
