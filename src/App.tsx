@@ -8,6 +8,8 @@ import {
   type Player,
 } from "./game/scoring";
 
+type Mode = "physics" | "tap";
+
 const initialPlayers = (): Player[] => [
   createPlayer("1", "プレイヤー1"),
   createPlayer("2", "プレイヤー2"),
@@ -17,6 +19,7 @@ export default function App() {
   const [players, setPlayers] = useState<Player[]>(initialPlayers);
   const [turn, setTurn] = useState(0);
   const [fallen, setFallen] = useState<number[]>([]);
+  const [mode, setMode] = useState<Mode>("physics");
 
   const winner = players.find(isWinner);
   const current = players[turn];
@@ -27,6 +30,15 @@ export default function App() {
     setFallen((prev) =>
       prev.includes(n) ? prev.filter((x) => x !== n) : [...prev, n],
     );
+  };
+
+  const handleThrowComplete = (thrownFallen: number[]) => {
+    if (winner) return;
+    setPlayers((ps) =>
+      ps.map((p, i) => (i === turn ? applyThrow(p, thrownFallen) : p)),
+    );
+    setFallen([]);
+    setTurn((t) => (t + 1) % players.length);
   };
 
   const confirmThrow = () => {
@@ -67,10 +79,32 @@ export default function App() {
         ))}
       </section>
 
-      <GameCanvas fallen={fallen} onToggle={toggle} />
+      <section style={{ marginBottom: 12 }}>
+        <label style={{ display: "flex", alignItems: "center", gap: 6 }}>
+          モード：
+          <select
+            value={mode}
+            onChange={(e) => setMode((e.target.value as Mode))}
+            style={{ marginLeft: 4 }}
+          >
+            <option value="physics">物理（Matter.js）</option>
+            <option value="tap">タップ選択</option>
+          </select>
+        </label>
+      </section>
+
+      <GameCanvas
+        mode={mode}
+        fallen={fallen}
+        onToggle={toggle}
+        onThrowComplete={handleThrowComplete}
+      />
 
       <p>
-        倒れたピンをタップして選択してください。 この投擲: <strong>{preview}点</strong>
+        {mode === "physics"
+          ? "ボールをドラッグして投擲してください。ボール停止時に倒れピンを自動確定します。"
+          : "倒れたピンをタップして選択してください。"}
+        この投擲: <strong>{preview}点</strong>
       </p>
 
       {winner ? (
@@ -80,12 +114,23 @@ export default function App() {
       )}
 
       <div style={{ display: "flex", gap: 8 }}>
-        <button onClick={confirmThrow} disabled={!!winner}>
-          投擲を確定
-        </button>
-        <button onClick={() => setFallen([])} disabled={!!winner || fallen.length === 0}>
-          選択を解除
-        </button>
+        {mode === "tap" ? (
+          <>
+            <button onClick={confirmThrow} disabled={!!winner}>
+              投擲を確定
+            </button>
+            <button
+              onClick={() => setFallen([])}
+              disabled={!!winner || fallen.length === 0}
+            >
+              選択を解除
+            </button>
+          </>
+        ) : (
+          <p style={{ fontSize: 14, color: "#666", margin: 0 }}>
+            物理判定により、ボール停止時に投擲が自動確定されます。
+          </p>
+        )}
         <button onClick={reset}>新しい試合</button>
       </div>
     </main>
