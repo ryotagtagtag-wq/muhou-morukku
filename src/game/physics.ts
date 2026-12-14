@@ -48,7 +48,7 @@ export class PhysicsEngine {
     this.engine = Engine.create();
     this.engine.gravity.x = 0;
     this.engine.gravity.y = 1;
-    this.engine.gravity.scale = 0.001;
+    this.engine.gravity.scale = 0.0025;
     this.world = this.engine.world;
 
     const ground = Bodies.rectangle(

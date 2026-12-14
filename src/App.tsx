@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { GameCanvas } from "./components/GameCanvas";
+import "./App.css";
 import {
   applyThrow,
   createPlayer,
@@ -57,50 +58,45 @@ export default function App() {
   };
 
   return (
-    <main style={{ fontFamily: "sans-serif", maxWidth: 840, margin: "0 auto", padding: 16 }}>
+    <main>
       <h1>無法地帯のモルック（MVP）</h1>
 
-      <section style={{ display: "flex", gap: 12, marginBottom: 12 }}>
+      <div className="mode-bar">
+        <label>モード：</label>
+        <select
+          value={mode}
+          onChange={(e) => setMode((e.target.value as Mode))}
+        >
+          <option value="physics">物理（Matter.js）</option>
+          <option value="tap">タップ選択</option>
+        </select>
+      </div>
+
+      <div className="players">
         {players.map((p, i) => (
           <div
             key={p.id}
-            style={{
-              flex: 1,
-              padding: 8,
-              border: "2px solid",
-              borderColor: i === turn && !winner ? "#d28a00" : "#ccc",
-              borderRadius: 8,
-            }}
+            className={`player-card ${
+              i === turn && !winner ? "active" : "inactive"
+            }`}
           >
             <strong>{p.name}</strong>
-            <div>得点: {p.score} / 50</div>
-            <div>連続ミス: {p.misses}</div>
+            <div className="score">得点: {p.score} / 50</div>
+            <div className="misses">連続ミス: {p.misses}</div>
           </div>
         ))}
-      </section>
+      </div>
 
-      <section style={{ marginBottom: 12 }}>
-        <label style={{ display: "flex", alignItems: "center", gap: 6 }}>
-          モード：
-          <select
-            value={mode}
-            onChange={(e) => setMode((e.target.value as Mode))}
-            style={{ marginLeft: 4 }}
-          >
-            <option value="physics">物理（Matter.js）</option>
-            <option value="tap">タップ選択</option>
-          </select>
-        </label>
-      </section>
+      <div className="canvas-wrap">
+        <GameCanvas
+          mode={mode}
+          fallen={fallen}
+          onToggle={toggle}
+          onThrowComplete={handleThrowComplete}
+        />
+      </div>
 
-      <GameCanvas
-        mode={mode}
-        fallen={fallen}
-        onToggle={toggle}
-        onThrowComplete={handleThrowComplete}
-      />
-
-      <p>
+      <p className="throw-info">
         {mode === "physics"
           ? "ボールをドラッグして投擲してください。ボール停止時に倒れピンを自動確定します。"
           : "倒れたピンをタップして選択してください。"}
@@ -108,12 +104,12 @@ export default function App() {
       </p>
 
       {winner ? (
-        <p style={{ fontSize: 20 }}>🎉 {winner.name} の勝利です！</p>
+        <p className="winner">🎉 {winner.name} の勝利です！</p>
       ) : (
-        <p>現在の手番: {current.name}</p>
+        <p className="turn">現在の手番: {current.name}</p>
       )}
 
-      <div style={{ display: "flex", gap: 8 }}>
+      <div className="actions">
         {mode === "tap" ? (
           <>
             <button onClick={confirmThrow} disabled={!!winner}>
@@ -127,7 +123,7 @@ export default function App() {
             </button>
           </>
         ) : (
-          <p style={{ fontSize: 14, color: "#666", margin: 0 }}>
+          <p className="physics-note">
             物理判定により、ボール停止時に投擲が自動確定されます。
           </p>
         )}
