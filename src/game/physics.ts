@@ -69,10 +69,11 @@ export class PhysicsEngine {
       });
       // ピン底面のすぐ下に見えない支持体を置き、何も当たらなければ
       // 永久に直立を保つようにする（support は衝突判定のみで描画しない）。
+      // 幅をピンと同じにして、ピン間の隙間をボールが通り抜けられるようにする。
       const support = Bodies.rectangle(
         p.x,
         p.y + PIN_H / 2 + SUPPORT_H / 2,
-        PIN_W + 12,
+        PIN_W,
         SUPPORT_H,
         { isStatic: true, label: `support-${p.n}` },
       );
